@@ -1,0 +1,18 @@
+{
+  "name": "失眠夜：Sleepless Night",
+  "short_name": "失眠夜",
+  "description": "單指操作生存 Roguelike：撐過 11:00 PM 到鬧鐘響起，戰勝胡思亂想。",
+  "start_url": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#141620",
+  "theme_color": "#141620",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

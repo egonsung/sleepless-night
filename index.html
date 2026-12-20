@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no"
+    />
+    <meta name="theme-color" content="#141620" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+    <title>失眠夜：Sleepless Night</title>
+  </head>
+  <body>
+    <main id="app" aria-label="失眠夜 Sleepless Night">
+      <div id="game-shell" class="game-shell">
+        <canvas id="game-canvas" role="img" aria-label="失眠夜遊戲畫面"></canvas>
+
+        <!-- Minimal floating top bar on title screen -->
+        <div id="title-topbar" class="title-topbar">
+          <span id="top-points" class="pill-badge">⭐ 0</span>
+          <div class="topbar-actions">
+            <button id="btn-lang" class="chip-btn" type="button" aria-label="Switch language">
+              EN
+            </button>
+            <button id="btn-mute-title" class="icon-btn" type="button" aria-label="Toggle sound" aria-pressed="false">
+              <span class="mute-glyph" aria-hidden="true">🔊</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- In-game HUD -->
+        <header id="hud" class="hud" hidden>
+          <div class="hud-row">
+            <div class="hud-left">
+              <div class="meter-label-row">
+                <span id="hud-hp-label" class="tiny-label">平靜值</span>
+                <span id="hud-hp-text" class="tiny-num">100</span>
+              </div>
+              <div class="meter-track">
+                <div id="hud-hp-fill" class="meter-fill hp-fill"></div>
+              </div>
+              <div id="hud-habits" class="habit-strip" aria-label="Active sleep habits"></div>
+            </div>
+
+            <div class="hud-center">
+              <strong id="hud-clock" class="clock-text">11:00 PM</strong>
+              <span id="hud-stage" class="stage-pill">淺眠</span>
+            </div>
+
+            <div class="hud-right">
+              <span id="hud-lv" class="lv-pill">Lv.1</span>
+              <button id="btn-mute-hud" class="icon-btn" type="button" aria-label="Toggle sound" aria-pressed="false">
+                <span class="mute-glyph" aria-hidden="true">🔊</span>
+              </button>
+            </div>
+          </div>
+          <div class="xp-track" aria-label="Sleepiness progress">
+            <div id="hud-xp-fill" class="xp-fill"></div>
+          </div>
+        </header>
+
+        <!-- Brief first-seconds onboarding tip -->
+        <div id="play-hint" class="play-hint" hidden></div>
+
+        <!-- Title screen -->
+        <section id="screen-title" class="overlay">
+          <div class="overlay-card">
+            <p id="title-sub" class="eyebrow">Sleepless Night</p>
+            <h1 id="title-main">失眠夜</h1>
+            <p id="title-tagline" class="body-copy"></p>
+
+            <div class="mode-switch" role="group" aria-label="Game mode">
+              <button id="btn-mode-survivor" class="mode-btn active" type="button"></button>
+              <button id="btn-mode-descent" class="mode-btn" type="button"></button>
+            </div>
+
+            <p id="title-best" class="best-line" hidden></p>
+
+            <button id="btn-start" class="primary-btn" type="button"></button>
+            <button id="btn-open-shop" class="secondary-btn" type="button"></button>
+          </div>
+        </section>
+
+        <!-- Level-up Habit Picker -->
+        <section id="screen-levelup" class="overlay" hidden aria-labelledby="levelup-title">
+          <div class="overlay-card">
+            <p id="levelup-eyebrow" class="eyebrow"></p>
+            <h2 id="levelup-title"></h2>
+            <div id="levelup-list" class="choice-list"></div>
+          </div>
+        </section>
+
+        <!-- Wake-up / Alarm Ringing prompt (Rewarded Ad Snooze offer) -->
+        <section id="screen-wake" class="overlay" hidden aria-labelledby="wake-title">
+          <div class="overlay-card alarm-card">
+            <p id="wake-eyebrow" class="eyebrow danger-text"></p>
+            <h2 id="wake-title"></h2>
+            <p id="wake-desc" class="body-copy"></p>
+            <button id="btn-snooze-ad" class="ad-btn" type="button"></button>
+            <button id="btn-skip-wake" class="secondary-btn" type="button"></button>
+          </div>
+        </section>
+
+        <!-- Full-screen Simulated Ad Overlay (5s countdown) -->
+        <section id="screen-ad" class="overlay ad-overlay" hidden aria-live="polite">
+          <div class="overlay-card ad-card">
+            <span id="ad-badge" class="ad-badge">廣告（模擬）</span>
+            <div class="ad-visual" aria-hidden="true">📺</div>
+            <p id="ad-desc" class="body-copy"></p>
+            <div class="ad-progress-track">
+              <div id="ad-progress-fill" class="ad-progress-fill"></div>
+            </div>
+            <button id="btn-ad-close" class="primary-btn" type="button" disabled></button>
+          </div>
+        </section>
+
+        <!-- End-of-Night Settlement Summary -->
+        <section id="screen-summary" class="overlay" hidden aria-labelledby="summary-title">
+          <div class="overlay-card">
+            <p id="summary-eyebrow" class="eyebrow"></p>
+            <h2 id="summary-title"></h2>
+            <div id="summary-stars" class="stars-row" aria-label="Sleep rating"></div>
+            <dl class="summary-grid">
+              <div>
+                <dt id="lbl-stat-time"></dt>
+                <dd id="val-stat-time">-</dd>
+              </div>
+              <div>
+                <dt id="lbl-stat-rem"></dt>
+                <dd id="val-stat-rem">-</dd>
+              </div>
+              <div>
+                <dt id="lbl-stat-defeated"></dt>
+                <dd id="val-stat-defeated">0</dd>
+              </div>
+              <div>
+                <dt id="lbl-stat-points"></dt>
+                <dd id="val-stat-points">+0</dd>
+              </div>
+            </dl>
+            <p id="summary-doubled" class="doubled-tag" hidden></p>
+            <button id="btn-double-ad" class="ad-btn" type="button"></button>
+            <button id="btn-retry" class="primary-btn" type="button"></button>
+            <button id="btn-back-title" class="secondary-btn" type="button"></button>
+          </div>
+        </section>
+
+        <!-- Sleep Upgrades Shop (Global vs Character-Specific) -->
+        <section id="screen-shop" class="overlay" hidden aria-labelledby="shop-heading">
+          <div class="overlay-card shop-card">
+            <div class="shop-header">
+              <h2 id="shop-heading"></h2>
+              <span id="shop-points" class="pill-badge">⭐ 0</span>
+            </div>
+            <p id="shop-run-note" class="shop-note"></p>
+
+            <h3 id="shop-global-title" class="section-label"></h3>
+            <div id="shop-global-list" class="shop-list"></div>
+
+            <h3 id="shop-char-title" class="section-label"></h3>
+            <p id="shop-char-desc" class="char-desc"></p>
+            <div id="shop-char-list" class="shop-list"></div>
+
+            <button id="btn-close-shop" class="secondary-btn" type="button"></button>
+          </div>
+        </section>
+      </div>
+    </main>
+    <script type="module" src="./src/main.ts"></script>
+  </body>
+</html>
