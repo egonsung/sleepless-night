@@ -241,6 +241,15 @@ function syncScreens(): void {
   screenAd.hidden = phase !== 'ad';
   screenSummary.hidden = phase !== 'summary';
   playHint.hidden = phase !== 'playing';
+  audio.setMusicScene(
+    phase === 'title' || phase === 'summary'
+      ? 'menu'
+      : phase === 'playing'
+        ? 'round'
+        : phase === 'levelup'
+          ? 'duck'
+          : 'silent',
+  );
 }
 
 function startRun(): void {

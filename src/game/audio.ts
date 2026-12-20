@@ -1,6 +1,26 @@
 const MUTE_KEY = 'sleepless-night:v1:muted';
 
 /**
+ * Optional BGM: public/audio/<file>.mp3, enabled by listing its key in
+ * public/audio/manifest.json ({"tracks": ["title", "calm", "restless"]}).
+ * Without it the synthesized ambience below carries the sound on its own.
+ * - title: menus and summary
+ * - calm + restless: in-round layers, started together and crossfaded by chaos
+ */
+const BGM_FILES = { title: 'bgm_title', calm: 'bgm_calm', restless: 'bgm_restless' } as const;
+type BgmKey = keyof typeof BGM_FILES;
+/** menu = title loop · round = calm/restless layers · duck = round, quieter (level-up) · silent = ads, alarm */
+export type MusicScene = 'menu' | 'round' | 'duck' | 'silent';
+const BGM_VOL = { title: 0.32, calm: 0.3, restless: 0.3 };
+const BGM_FADE_SEC = 0.7;
+
+interface BgmTrack {
+  gain: GainNode;
+  buffer: AudioBuffer | null;
+  src: AudioBufferSourceNode | null;
+}
+
+/**
  * Inverted sleep audio engine:
  * - High HP (chaos ≈ 0): quiet, cozy soft low-pass white noise hum.
  * - Low HP (chaos -> 1): louder, brighter noise + subtle anxious mosquito buzz.
@@ -13,6 +33,9 @@ export class SleepAudio {
   private buzzOsc: OscillatorNode | null = null;
   private buzzGain: GainNode | null = null;
   private runningAmbient = false;
+  private bgm: Partial<Record<BgmKey, BgmTrack>> = {};
+  private scene: MusicScene = 'menu';
+  private chaos = 0;
 
   constructor() {
     this.muted = localStorage.getItem(MUTE_KEY) === '1';
@@ -37,6 +60,7 @@ export class SleepAudio {
       if (!AC) return;
       this.ctx = new AC();
       this.setupAmbient();
+      this.loadBgm();
     }
     if (this.ctx.state === 'suspended') {
       this.ctx.resume().catch(() => {});
@@ -93,7 +117,107 @@ export class SleepAudio {
     this.buzzGain = bGain;
   }
 
+  /** public/audio/manifest.json lists which BGM files exist, so missing ones are never requested. */
+  private loadBgm(): void {
+    fetch('./audio/manifest.json')
+      .then((res) => (res.ok ? res.json() : { tracks: [] }))
+      .then((m: { tracks?: string[] }) => {
+        const listed = new Set(m.tracks ?? []);
+        this.loadBgmTracks((Object.keys(BGM_FILES) as BgmKey[]).filter((k) => listed.has(k)));
+      })
+      .catch(() => {});
+  }
+
+  private loadBgmTracks(keys: BgmKey[]): void {
+    const ctx = this.ctx;
+    if (!ctx) return;
+    keys.forEach((key) => {
+      const gain = ctx.createGain();
+      gain.gain.value = 0;
+      gain.connect(ctx.destination);
+      const track: BgmTrack = { gain, buffer: null, src: null };
+      this.bgm[key] = track;
+      fetch(`./audio/${BGM_FILES[key]}.mp3`)
+        .then((res) => {
+          if (!res.ok) throw new Error(String(res.status));
+          return res.arrayBuffer();
+        })
+        .then((data) => ctx.decodeAudioData(data))
+        .then((buffer) => {
+          track.buffer = buffer;
+          if (key === 'title') this.startTrack('title', ctx.currentTime);
+          else if (this.bgm.calm?.buffer && (this.bgm.restless?.buffer || key === 'calm')) this.restartRoundLayers();
+          this.applyMusic();
+        })
+        .catch(() => {
+          /* no file: keep the synthesized ambience */
+        });
+    });
+  }
+
+  private startTrack(key: BgmKey, when: number): void {
+    const track = this.bgm[key];
+    if (!this.ctx || !track?.buffer) return;
+    try {
+      track.src?.stop();
+    } catch {
+      /* already stopped */
+    }
+    const src = this.ctx.createBufferSource();
+    src.buffer = track.buffer;
+    src.loop = true;
+    src.connect(track.gain);
+    src.start(when);
+    track.src = src;
+  }
+
+  /** Start calm and restless at the same instant so their phrases stay aligned. */
+  private restartRoundLayers(): void {
+    if (!this.ctx) return;
+    const when = this.ctx.currentTime + 0.05;
+    this.startTrack('calm', when);
+    this.startTrack('restless', when);
+  }
+
+  private hasRoundMusic(): boolean {
+    return !!this.bgm.calm?.buffer;
+  }
+
+  /** Called by main.ts whenever the screen changes. */
+  setMusicScene(scene: MusicScene): void {
+    if (scene === this.scene) return;
+    const enteringRound = scene === 'round' && this.scene === 'menu';
+    this.scene = scene;
+    if (enteringRound) {
+      this.chaos = 0;
+      this.restartRoundLayers();
+    }
+    this.applyMusic();
+  }
+
+  private applyMusic(): void {
+    if (!this.ctx) return;
+    const now = this.ctx.currentTime;
+    const c = this.chaos;
+    const round = this.scene === 'round' || this.scene === 'duck';
+    const duck = this.scene === 'duck' ? 0.4 : 1;
+    // Restless layer fades in from ~20% chaos and dominates near wake-up
+    const restlessMix = Math.min(1, Math.max(0, (c - 0.2) / 0.6));
+    const target: Record<BgmKey, number> = {
+      title: this.scene === 'menu' ? BGM_VOL.title : 0,
+      calm: round ? BGM_VOL.calm * (1 - restlessMix * 0.75) * duck : 0,
+      restless: round ? BGM_VOL.restless * restlessMix * duck : 0,
+    };
+    (Object.keys(target) as BgmKey[]).forEach((key) => {
+      const track = this.bgm[key];
+      if (!track) return;
+      const v = this.muted || !track.buffer ? 0 : target[key];
+      track.gain.gain.setTargetAtTime(v, now, BGM_FADE_SEC / 3);
+    });
+  }
+
   private syncAmbientMute(): void {
+    this.applyMusic();
     if (!this.ctx || !this.noiseGain || !this.buzzGain) return;
     const now = this.ctx.currentTime;
     if (this.muted || !this.runningAmbient) {
@@ -115,8 +239,13 @@ export class SleepAudio {
     }
 
     const c = Math.max(0, Math.min(1, chaos));
-    // White noise stays soothing even with upgrades; high chaos brightens & raises it
-    const baseNoise = 0.018 + whiteNoiseLevel * 0.008;
+    if (Math.abs(c - this.chaos) > 0.02) {
+      this.chaos = c;
+      this.applyMusic();
+    }
+    // White noise stays soothing even with upgrades; high chaos brightens & raises it.
+    // With BGM loaded the hum sits further back so it doesn't muddy the music.
+    const baseNoise = (this.hasRoundMusic() ? 0.008 : 0.018) + whiteNoiseLevel * 0.008;
     this.noiseGain.gain.setTargetAtTime(baseNoise + c * 0.045, now, 0.15);
     this.noiseFilter.frequency.setTargetAtTime(280 + c * 1500, now, 0.2);
 
