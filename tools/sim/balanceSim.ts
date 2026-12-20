@@ -117,7 +117,16 @@ interface NightResult {
   hpAt3am: number;
 }
 
-function playNight(policy: Policy): NightResult {
+/** One sample per second of a night, used by --trace to draw the flow curve. */
+interface TraceSample {
+  sec: number;
+  calm: number;
+  enemies: number;
+  near: number;
+  level: number;
+}
+
+function playNight(policy: Policy, trace?: TraceSample[]): NightResult {
   const m: any = new SurvivorMode(CHARACTERS[0], noBonuses, silentAudio);
   let lamps = 0;
   let items = 0;
@@ -150,6 +159,10 @@ function playNight(policy: Policy): NightResult {
       m.applyHabit(choices[Math.floor(Math.random() * choices.length)].habit.id);
     }
     if (hpAt3am < 0 && t >= threeAm) hpAt3am = Math.round((m.hp / m.maxHp) * 100);
+    if (trace && Math.floor(t) > Math.floor(t - dt)) {
+      const near = m.enemies.filter((e: any) => Math.hypot(e.x - m.px, e.y - m.py) < 120).length;
+      trace.push({ sec: Math.floor(t), calm: m.hp / m.maxHp, enemies: m.enemies.length, near, level: m.level });
+    }
     if (m.triggerWakeUp()) {
       wakeAt = t;
       break;
@@ -236,3 +249,28 @@ for (const policy of ['idle', 'flee', 'player'] as Policy[]) {
 }
 
 console.log(warnings === 0 ? 'All targets met.\n' : `${warnings} target(s) missed. Tune src/game/balance.ts and re-run.\n`);
+
+// --trace <file>: per-second averages of the player bot, for the design doc's flow curve
+const traceIdx = process.argv.indexOf('--trace');
+if (traceIdx > 0 && process.argv[traceIdx + 1]) {
+  const traces = Array.from({ length: N }, () => {
+    const tr: TraceSample[] = [];
+    playNight('player', tr);
+    return tr;
+  });
+  const rows = [];
+  for (let sec = 1; sec <= ROUND_DURATION_SEC; sec += 1) {
+    const at = traces.map((tr) => tr.find((x) => x.sec === sec)).filter((x): x is TraceSample => !!x);
+    rows.push({
+      sec,
+      awake: at.length / N,
+      calm: avg(at.map((x) => x.calm)),
+      enemies: avg(at.map((x) => x.enemies)),
+      near: avg(at.map((x) => x.near)),
+      level: avg(at.map((x) => x.level)),
+    });
+  }
+  const { writeFileSync } = await import('node:fs');
+  writeFileSync(process.argv[traceIdx + 1], JSON.stringify({ seed: SIM_SEED, nights: N, events: BALANCE.events.map((e) => e.at), rows }, null, 1));
+  console.log(`trace written to ${process.argv[traceIdx + 1]}`);
+}

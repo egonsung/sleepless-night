@@ -37,6 +37,11 @@ npm run dev
 
 啟動後 Vite 會印出本機與區網網址（`--host` 已開啟），可直接在同一個 Wi-Fi 的 iOS Safari / Android Chrome 開啟測試。
 
+## 線上試玩
+
+- Demo：https://egonsung.github.io/sleepless-night/（push 到 `main` 後由 GitHub Actions 自動部署）
+- 設計說明：[`docs/DESIGN.md`](docs/DESIGN.md)
+
 ## 數值調整與模擬
 
 所有生存模式的數值（速度、生怪曲線、凌晨 3 點／6 點事件、經驗曲線、REM 條件、計分）都集中在 `src/game/balance.ts`。
@@ -48,6 +53,8 @@ npm run sim                 # 每種機器人 40 晚
 npm run sim -- 100          # 每種機器人 100 晚
 npm run sim -- 40 --seed 7  # 換一組（可重現的）隨機數
 ```
+
+心流曲線圖：`npm run sim -- 100 --trace trace.json` 輸出每秒平均資料，再用 `python3 tools/sim/flowChart.py trace.json docs/img/flow_curve.png <中文字型.ttf>` 畫成 `docs/img/flow_curve.png`。
 
 美術素材的替換進度請見 `ASSETS.md`。
 
