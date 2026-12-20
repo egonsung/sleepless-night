@@ -8,92 +8,89 @@ Three instrumental loops. The game is already wired for them (`src/game/audio.ts
 | `public/audio/bgm_calm.mp3` | During a round | Starts with `bgm_restless` at the same instant; full volume while Calm is high |
 | `public/audio/bgm_restless.mp3` | During a round | Fades in from about 20% chaos and takes over near wake-up |
 
-Calm and restless are **crossfaded live**, so they must share the same key, the same tempo and roughly the same length. That's why every prompt below pins **G** and **60 BPM**. G also matches the game's level-up and dawn chimes.
+Calm and restless are **crossfaded live**, so they must share the same key, the same tempo and roughly the same length. That's why both pin **G** and **76 BPM**. G also matches the game's level-up and dawn chimes.
 
-## What makes music help sleep (and what to avoid)
+## Direction: a cozy pixel-game soundtrack, not spa music
 
-The prompts are built around the common traits of sleep and relaxation music:
+The first round of results sounded like massage-spa music. That comes from words like *sleep music, ambient, breathing, rain, pad* and from having no melody. These prompts aim for **a video game's night-level music** instead:
 
-- **Slow, steady pulse around 60 BPM**, close to a resting heart rate, with no tempo changes.
-- **Predictable and repetitive**: no drops, builds or key changes, so the brain stops paying attention to it.
-- **Low and warm**: soft pads, felt piano, low strings. Nothing bright or piercing above the mids.
-- **Even volume**: no sudden loud notes or hits.
-- **No vocals, no lyrics, no drums.** Words and beats pull attention.
-- **Space**: few notes, long sustains, room for breathing.
-
-The restless track keeps these rules, because it's still a sleep game, and adds unease through texture instead: ticking, a heartbeat-like pulse, slight detune. It never gets loud or fast.
+- **Game instruments**: chiptune (square and triangle waves), 16-bit console-style sounds, FM synth, music box, soft marimba. The pixel art and the synthesized sound effects are retro, so the music should be too.
+- **A clear melody you could hum**, in a loop with an A section and a B section, like a level theme. Spa music has none.
+- **Still sleepy**: slow (76 BPM), soft, low volume, no sudden hits. Very light percussion is fine.
+- **Always exclude** *spa, meditation, new age, nature sounds, singing bowls*. That keeps the tool away from relaxation playlists.
+- Don't name real games or composers in prompts. Several tools block it, and the brief forbids borrowing the original's music anyway.
 
 ## How to generate
 
 - Works with Suno, Udio, ElevenLabs Music, Stable Audio and similar. Turn on **Instrumental**.
 - For Suno: paste **Style** into the style box and **Exclude** into exclude styles. For tools with one prompt box, paste **Full prompt**.
-- Aim for **1:30 to 2:30**. Make 2–3 versions of each and keep the one with the fewest surprises.
-- Generate calm and restless **in the same session**, back to back, so they come out closer in sound.
+- Aim for **1:30 to 2:30**. Make 2–3 versions of each and keep the one with the catchiest melody and the fewest surprises.
+- Generate calm and restless **in the same session**, back to back, so they come out closer in sound. If your tool can extend or remix a track, make restless as a variation of the calm track you picked.
 - Don't worry about clean loop points. Send me the files (MP3 or WAV) and I'll trim them, match their loudness, make the loop seamless and drop them in with `ffmpeg`.
 - **License:** use a plan that allows commercial use, and note the tool, plan and date. The brief asks for every asset's source and license. Free tiers of several music tools are non-commercial only.
 
 ---
 
-## 1. `bgm_title`: bedroom at 11 PM
+## 1. `bgm_title`: title screen at 11 PM
 
-**Mood:** cozy, a little wistful, a warm lamp in a dark room. It should make you want to press start and lie down at the same time.
+**Mood:** the title theme of a cozy pixel game set at night. Warm, a little nostalgic, catchy enough to remember after one listen.
 
 **Style**
 ```
-lo-fi sleep music, soft felt piano, warm analog pad, faint vinyl crackle, gentle rain, slow, intimate, cozy bedroom at night, 60 BPM, G major, instrumental, loopable
+cozy pixel art video game title theme, 16-bit chiptune, soft square wave lead melody, triangle bass, music box, gentle FM electric piano, nostalgic, nighttime, catchy looping melody, 80 BPM, G major, instrumental
 ```
 
 **Exclude**
 ```
-vocals, drums, beat, bass drop, bright synth lead, strings swell, sudden changes, key change
+spa, meditation, new age, ambient drone, nature sounds, rain, singing bowls, flute, vocals, orchestral epic, heavy drums, EDM drop
 ```
 
 **Full prompt**
 ```
-Instrumental lo-fi sleep music for a cozy pixel-art game's title screen. Soft felt piano playing a simple, slow four-chord progression in G major at 60 BPM, over a warm analog synth pad. Faint vinyl crackle and very light rain in the background. Intimate and calm, like a bedside lamp in a dark bedroom at 11 PM. Even volume throughout, no drums, no vocals, no build-ups or drops, no key change. Gentle and repetitive so it can loop seamlessly. 2 minutes.
+Instrumental title theme for a cozy pixel-art mobile video game about trying to fall asleep at night. 16-bit console-era chiptune sound: a soft, rounded square-wave lead plays a simple, catchy melody in G major, over a warm triangle-wave bass line and gentle FM electric piano chords. A music box doubles the melody on the second pass. Light, soft chip percussion only (a quiet shaker or brushed hi-hat). 80 BPM, nostalgic and warm, like the menu music of a cozy retro game at midnight. Clear A and B sections that loop seamlessly. No vocals, no spa or meditation sound, no nature sounds. 2 minutes.
 ```
 
-## 2. `bgm_calm`: drifting off
+## 2. `bgm_calm`: in-round, mind at ease
 
-**Mood:** almost asleep. Floating, weightless, safe. This is what the player hears most of the time, so it must stay out of the way of the sound effects.
+**Mood:** the music of a peaceful night level. A lullaby written for a retro console. It plays most of the time, under constant sound effects, so the melody is gentle and sits in the middle range.
 
 **Style**
 ```
-ambient sleep music, soft warm synth pad, distant music box, slow breathing swells, deep night, dreamy, very sparse, no percussion, 60 BPM, G major, instrumental, seamless loop
+video game lullaby, cozy chiptune night level music, music box melody, soft square wave, triangle bass, gentle marimba, dreamy, calm, simple memorable loop, 76 BPM, G major, instrumental
 ```
 
 **Exclude**
 ```
-vocals, drums, beat, piano solo, bright lead melody, crescendo, sudden notes, key change, tempo change
+spa, meditation, new age, ambient drone, nature sounds, rain, singing bowls, flute, vocals, loud drums, sudden notes, key change, tempo change
 ```
 
 **Full prompt**
 ```
-Instrumental ambient sleep music in G major at a slow 60 BPM feel. A soft, warm synth pad that slowly swells and recedes like calm breathing, every 8 seconds or so. A distant, quiet music box plays a few sparse notes from the G major pentatonic scale, with long silences between them. Low and warm, no bright high frequencies. No percussion, no vocals, no melody that demands attention. Floating, safe and dreamlike, the feeling of drifting off to sleep in the middle of the night. Constant gentle volume, no build-ups, loops seamlessly. 2 minutes.
+Instrumental background music for a calm night level in a cozy pixel-art video game. A video-game lullaby: a music box and a soft, rounded square wave share a slow, simple, memorable melody in G major, with a warm triangle-wave bass and gentle marimba chords underneath. 76 BPM, steady, dreamy and safe, like exploring a quiet dream world. Very light or no percussion. Even volume, no build-ups, no key or tempo changes, loops seamlessly. Retro game soundtrack, not spa or meditation music. No vocals, no nature sounds. 2 minutes.
 ```
 
-## 3. `bgm_restless`: thoughts creeping in
+## 3. `bgm_restless`: in-round, thoughts creeping in
 
-**Mood:** you're tired but your mind won't stop. A clock ticking too loudly, your own heartbeat in the pillow. Uneasy, never loud. It plays *on top of* the calm track, so it uses open fifths on G (no major or minor third) to fit with it at any mix.
+**Mood:** the same night level when something is wrong. Think of a retro game's tense "the timer is running out" variation, kept soft and quiet. It plays *on top of* the calm track, so it uses open fifths on G (no major or minor third) to fit with it at any mix.
 
 **Style**
 ```
-uneasy ambient, ticking clock, soft low heartbeat pulse, slightly detuned music box, sustained low strings, open fifths drone on G and D, restless insomnia, 60 BPM, instrumental, seamless loop
+tense chiptune video game music, restless night level, fast arpeggiated square wave on G and D, ticking clock percussion, pulsing triangle bass, slightly detuned music box, uneasy but soft, 76 BPM, instrumental, loopable
 ```
 
 **Exclude**
 ```
-vocals, drums, loud hits, horror stingers, screams, fast tempo, bright synth lead, key change, tempo change, major third, minor third
+spa, meditation, new age, ambient drone, horror, screams, jump scare stingers, vocals, heavy drums, EDM drop, key change, tempo change, major third, minor third
 ```
 
 **Full prompt**
 ```
-Instrumental uneasy ambient music for the anxious layer of a sleep game, 60 BPM. A quiet clock ticks on every beat. A soft, low heartbeat-like pulse on beats 1 and 3. A slightly detuned music box repeats a short, unresolved figure. Underneath, a sustained drone of low strings on open fifths G and D only, with no clear major or minor chord, so it can be layered over a calm G major pad. It should feel like lying awake at 3 AM when your thoughts won't stop: restless and tense, but still quiet and soft, never scary. No drums, no vocals, no loud hits or horror stingers, no build-ups. Constant volume, loops seamlessly. 2 minutes.
+Instrumental tension music for a cozy pixel-art video game, the anxious variation of a night level at 76 BPM. Fast 16th-note chiptune arpeggios on open fifths G and D only, with no clear major or minor chord, so it can layer over a calm G major track. A pulsing triangle-wave bass on every beat, a soft ticking-clock click as percussion, and a slightly detuned music box repeating a short, unresolved figure. Restless and urgent, like the timer running out in a retro game, but still quiet and soft, never scary. No vocals, no horror stingers, no build-ups, no key or tempo changes. Loops seamlessly. 2 minutes.
 ```
 
 ---
 
 ## Optional extras (not wired yet)
 
-- **Dawn stinger** (5–8 s, plays on reaching 7 AM): `gentle morning chime, soft bells, birdsong, warm sunrise, G major, resolving, instrumental, 6 seconds`
+- **Dawn stinger** (5–8 s, plays on reaching 7 AM): `chiptune victory jingle, soft and warm, music box and square wave, sunrise, G major, resolving, 6 seconds, instrumental`
 - **Alarm stinger** (2–3 s, plays on waking up): the game already synthesizes a digital beep, which works well as the "you lost" sound.
