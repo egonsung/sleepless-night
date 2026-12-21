@@ -1,6 +1,6 @@
 # 失眠夜 Sleepless Night・設計說明
 
-AI 遊戲設計師 實作題（版本 20261214_001）　應徵者：【姓名】　送出日期：2026/12/【待填】
+AI 遊戲設計師 實作題（版本 20261214_001）　應徵者：【姓名】　送出日期：2026/12/21
 
 | 項目 | 連結 |
 |---|---|
@@ -21,7 +21,7 @@ AI 遊戲設計師 實作題（版本 20261214_001）　應徵者：【姓名】
 - 《Survivor.io》2022 年 8 月全球上架，約兩個月下載 3,700 萬、內購收入 7,500 萬美元（AppMagic）。Sensor Tower 統計它 2023 年收入約 1.82 億美元，是當年營收最高的 hybrid-casual 遊戲；到 2024 年 4 月累計內購收入超過 5 億美元。收入以內購為主，遊戲內也有獎勵廣告（免費寶箱、復活、雙倍獎勵），但報導沒有廣告收入的數字。[4][5][6]
 - 《Archero》2019 年 5 月中上架，約一個月下載 1,000 萬、營收約 850 萬美元（DataMagic）；到 2025 年 1 月累計淨營收超過 2.63 億美元、下載近 9,600 萬次（AppMagic）。Deconstructor of Fun 形容它「寫下了 hybrid-casual 的規則」。[7][8][9]
 
-**我玩了多久、玩到哪裡**：【待填：例如「Vampire Survivors 手機版約 X 小時，解鎖 X 角色；Survivor.io 約 X 小時，打到第 X 章；Archero 約 X 小時，打到第 X 章」】
+**我玩了多久**：《Vampire Survivors》我玩了好幾年，買的是付費版，沒有統計總時數；《Archero》約 15 小時；《Survivor.io》約 2 小時。
 
 **為什麼挑它**
 1. 題目要求「以廣告為主要收入」。《Vampire Survivors》手機版剛好是純獎勵廣告的成功案例，證明這個類型不靠內購也能用廣告變現。
@@ -153,7 +153,7 @@ AI 遊戲設計師 實作題（版本 20261214_001）　應徵者：【姓名】
 | 像素美術（角色、念頭、家具、道具、圖示） | Nano Banana 3 | 生圖 |
 | 去背與裁切 | `tools/art/process_art.py`（Python + Pillow，由 Claude Code 撰寫） | 腳本 |
 | 音效 | Web Audio API 即時合成（`src/game/audio.ts`），沒有外部音效檔 | 程式 |
-| 背景音樂 | 【待填：AI 音樂工具與版本】；prompt 由 Claude Code 依助眠音樂的特性撰寫（`docs/BGM_PROMPTS.md`），平靜層與焦慮層依平靜值即時交叉淡入 | 生音 |
+| 背景音樂 | Google Flow Music；prompt 由 Claude Code 撰寫（`docs/BGM_PROMPTS.md`），我生成並挑選 | 生音 |
 | 數值驗證 | 自製平衡模擬器 `npm run sim`（3 種機器人，各跑 40～100 局） | 腳本 |
 
 ### 誰做了什麼
@@ -207,25 +207,25 @@ AI 遊戲設計師 實作題（版本 20261214_001）　應徵者：【姓名】
 
 | 日期 | 階段 | 時間 |
 |---|---|---|
-| 12/16 晚 | 收到題目、讀題 | 【待填】 |
+| 12/16 晚 | 收到題目、讀題 | 約 30 分鐘 |
 | 12/17 09:40～19:00 | 《手搖達人》方向討論、參考作比較、原型、模擬器、v0.2～v0.3 | 約 6.5 小時 |
-| 12/18 | 《手搖達人》Nano Banana 3 美術 | 【待填】 |
+| 12/18 | 《手搖達人》Nano Banana 3 美術 | 約 1 小時 |
 | 12/19 10:30～18:00 | 《手搖達人》v0.4、美術整合、營業日改 90 秒、設計說明 | 約 7.5 小時 |
 | 12/20 12:20～12:40 | 《失眠夜》題材發想（Claude Code） | 約 20 分鐘 |
 | 12/20 12:40～13:55 | 初版製作：骨架、兩種模式、習慣、念頭、三層進度、模擬廣告（Antigravity） | 約 1 小時 15 分鐘 |
-| 12/20 【待填】 | Nano Banana 3 生成美術（三批） | 【待填】 |
+| 12/20 | 《失眠夜》Nano Banana 3 生成美術（三批） | 約 1 小時 |
 | 12/20 14:05～16:35 | 規格對照、模擬器、平衡重做、夢境家具、美術整合、背景音樂系統、部署、文件初稿（Claude Code） | 約 2.5 小時 |
 | 12/21 09:00～10:00 | 參考資料逐篇查證、文件修訂、Agent 紀錄整理（Claude Code） | 約 1 小時 |
-| 【待填】 | 錄影、文件定稿 | 【待填】 |
+| 12/21 | 錄影、文件定稿 | 【待填】 |
 | | **總計** | 【待填】 |
 
 ### 反思題（各 50 字內）
 
 **如果再多一週，你會先改 Demo 的哪裡？為什麼？**
-【待填，以下為草稿】讓開局 45 秒更有壓力、更多選擇，並埋事件追蹤。模擬顯示這段太安全，也是最可能無聊流失的地方。
+加更多美術、做正式主選單，並讓開局 45 秒更有壓力、埋事件追蹤。模擬顯示前段太安全，最可能無聊流失。
 
 **這題你卡最久的是哪裡？它反映你哪一塊還想補強？**
-【待填，以下為草稿】選題：《手搖達人》系統做滿才發現看不到進展、不好玩。我要更早做出可玩版本試玩，先確認玩家看得到成長。
+選題：《手搖達人》系統做滿才發現看不到進展、不好玩。我要更早做出可玩版本試玩，先確認玩家看得到成長。
 
 ---
 
@@ -236,14 +236,14 @@ AI 遊戲設計師 實作題（版本 20261214_001）　應徵者：【姓名】
 | 像素美術（角色、念頭、家具、道具、圖示） | Nano Banana 3 原創生成，`tools/art/process_art.py` 去背 | 自行生成，無第三方素材 |
 | 背景、特效、App 圖示 | 程式碼繪製 | 原創 |
 | 音效與環境音 | Web Audio API 即時合成 | 原創，無外部音檔 |
-| 背景音樂 | 【待填：生成工具、方案與日期】，prompt 見 `docs/BGM_PROMPTS.md` | 【待填：授權條款】 |
+| 背景音樂（〈Midnight Blue〉） | Google Flow Music 生成，prompt 見 `docs/BGM_PROMPTS.md` | AI 生成（題目允許）；Google 表示不主張 Flow Music 生成內容的所有權 [10] |
 | 字型 | 系統預設字型 | 無內嵌字型 |
 
 未使用《Vampire Survivors》《Survivor.io》《Archero》或任何原作的美術、音效、UI、字型、Logo、名稱或角色。原始碼不含任何 API 金鑰或憑證。
 
 ## 附錄
 
-- **AI Agent 工作紀錄**：另附 【姓名】_AI遊戲設計師實作題_Agent紀錄_2026122【待填】.zip，包含兩個作品、三個 Agent 工作階段的紀錄（Antigravity、Claude Code 本機、Claude Code 雲端）。
+- **AI Agent 工作紀錄**：另附 【姓名】_AI遊戲設計師實作題_Agent紀錄_20261221.zip，包含兩個作品、三個 Agent 工作階段的紀錄（Antigravity、Claude Code 本機、Claude Code 雲端）。
 
 ### 附錄 A：先做的作品《手搖達人》
 
@@ -281,3 +281,4 @@ AI 遊戲設計師 實作題（版本 20261214_001）　應徵者：【姓名】
 7. Game World Observer, "Roguelike Archero grosses $8.5m in first month" — https://gameworldobserver.com/2019/06/17/roguelike-archero-grosses-8-5m-first-month
 8. Game World Observer, "Archero 2 revenue: $8 million in 11 days vs. original game"（AppMagic、Sensor Tower）— https://gameworldobserver.com/2025/01/20/archero-2-revenue-8-million-in-11-days-vs-original-game
 9. Deconstructor of Fun, "HABBY's Hybridcasual Empire: The Template That Built a Powerhouse" — https://www.deconstructoroffun.com/blog/2025/7/31/habbys-hybridcasual-empire-the-template-that-built-a-powerhouse
+10. Google Blog, "Google Flow Music and Believe bring next-gen tools to artists" — https://blog.google/innovation-and-ai/models-and-research/google-labs/believe-flow-music-partnership/

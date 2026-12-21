@@ -6,12 +6,15 @@ const MUTE_KEY = 'sleepless-night:v1:muted';
  * Without it the synthesized ambience below carries the sound on its own.
  * - title: menus and summary
  * - calm + restless: in-round layers, started together and crossfaded by chaos
+ * - calm alone: one track for the whole game, kept low and continuous
  */
 const BGM_FILES = { title: 'bgm_title', calm: 'bgm_calm', restless: 'bgm_restless' } as const;
 type BgmKey = keyof typeof BGM_FILES;
 /** menu = title loop · round = calm/restless layers · duck = round, quieter (level-up) · silent = ads, alarm */
 export type MusicScene = 'menu' | 'round' | 'duck' | 'silent';
 const BGM_VOL = { title: 0.32, calm: 0.3, restless: 0.3 };
+/** Volume when calm is the only track: background music, well under the sound effects. */
+const BGM_SINGLE_VOL = 0.14;
 const BGM_FADE_SEC = 0.7;
 
 interface BgmTrack {
@@ -146,7 +149,7 @@ export class SleepAudio {
         .then((buffer) => {
           track.buffer = buffer;
           if (key === 'title') this.startTrack('title', ctx.currentTime);
-          else if (this.bgm.calm?.buffer && (this.bgm.restless?.buffer || key === 'calm')) this.restartRoundLayers();
+          else if (this.bgm.calm?.buffer && (this.bgm.restless?.buffer || !this.bgm.restless)) this.restartRoundLayers();
           this.applyMusic();
         })
         .catch(() => {
@@ -183,6 +186,11 @@ export class SleepAudio {
     return !!this.bgm.calm?.buffer;
   }
 
+  /** Only the calm file is listed: it plays everywhere instead of crossfading layers. */
+  private singleTrack(): boolean {
+    return !!this.bgm.calm && !this.bgm.restless;
+  }
+
   /** Called by main.ts whenever the screen changes. */
   setMusicScene(scene: MusicScene): void {
     if (scene === this.scene) return;
@@ -190,7 +198,7 @@ export class SleepAudio {
     this.scene = scene;
     if (enteringRound) {
       this.chaos = 0;
-      this.restartRoundLayers();
+      if (!this.singleTrack()) this.restartRoundLayers();
     }
     this.applyMusic();
   }
@@ -203,11 +211,19 @@ export class SleepAudio {
     const duck = this.scene === 'duck' ? 0.4 : 1;
     // Restless layer fades in from ~20% chaos and dominates near wake-up
     const restlessMix = Math.min(1, Math.max(0, (c - 0.2) / 0.6));
-    const target: Record<BgmKey, number> = {
-      title: this.scene === 'menu' ? BGM_VOL.title : 0,
-      calm: round ? BGM_VOL.calm * (1 - restlessMix * 0.75) * duck : 0,
-      restless: round ? BGM_VOL.restless * restlessMix * duck : 0,
-    };
+    const menu = this.scene === 'menu';
+    const target: Record<BgmKey, number> = this.singleTrack()
+      ? {
+          title: menu ? BGM_VOL.title : 0,
+          // One looping song: under the title theme if there is one, slightly softer as chaos rises
+          calm: (menu && !this.bgm.title) || round ? BGM_SINGLE_VOL * (1 - c * 0.35) * duck : 0,
+          restless: 0,
+        }
+      : {
+          title: menu ? BGM_VOL.title : 0,
+          calm: round ? BGM_VOL.calm * (1 - restlessMix * 0.75) * duck : 0,
+          restless: round ? BGM_VOL.restless * restlessMix * duck : 0,
+        };
     (Object.keys(target) as BgmKey[]).forEach((key) => {
       const track = this.bgm[key];
       if (!track) return;
