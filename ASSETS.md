@@ -70,15 +70,15 @@ Habit icons are `HabitDef.iconImg` in `types.ts`, shown at 32 px in level-up car
 
 ## 6. Music
 
-Wired and waiting for files. Prompts: [`docs/BGM_PROMPTS.md`](docs/BGM_PROMPTS.md).
+One track, *Midnight Blue*, generated with Google Flow Music from the prompts in [`docs/BGM_PROMPTS.md`](docs/BGM_PROMPTS.md).
 
 | Status | File | Plays | Notes |
 |---|---|---|---|
-| ❌ | `public/audio/bgm_title.mp3` | Title, summary, shop | |
-| ❌ | `public/audio/bgm_calm.mp3` | In-round, high Calm | Must share key (G) and tempo (76 BPM) with restless |
-| ❌ | `public/audio/bgm_restless.mp3` | In-round, fades in as Calm drops | Open fifths on G, so it fits over calm at any mix |
+| ✅ | `public/audio/bgm_calm.mp3` | Everywhere: title, rounds, summary | Trimmed, loudness-normalized, 112 kbps. Plays low (`BGM_SINGLE_VOL` in `src/game/audio.ts`), softer as chaos rises, quieter on level-up, silent during ads |
+| optional | `public/audio/bgm_title.mp3` | Title, summary, shop | |
+| optional | `public/audio/bgm_restless.mp3` | In-round, fades in as Calm drops | Same key and tempo as calm. Adding it switches the game to two crossfading layers |
 
-To enable a track, list its key in `public/audio/manifest.json` (`{"tracks": ["title", "calm", "restless"]}`). Unlisted tracks are never requested, so the game keeps its synthesized ambience.
+To enable a track, list its key in `public/audio/manifest.json` (now `{"tracks": ["calm"]}`). Unlisted tracks are never requested.
 
 ## 7. Other
 

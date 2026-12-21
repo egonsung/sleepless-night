@@ -76,5 +76,6 @@ npm run preview
     - 道具：`item_milk`（溫牛奶）、`item_mask`（眼罩）、`item_duvet`（羽絨被）。
     - 助眠習慣圖示：`icon_tea`、`icon_whitenoise`、`icon_melatonin`、`icon_bluelight`。
   - 其餘元素（特效、背景、`public/icon.svg`）由程式碼原創繪製；3 AM 小頭目沿用「明天的會議」精靈放大 1.9 倍。未使用任何原作或外部第三方素材。
-- **音效與音景**：全部由 Web Audio API 即時合成（`src/game/audio.ts`），未使用外部音檔。
+- **背景音樂**：〈Midnight Blue〉由 **Google Flow Music** 生成（prompt 見 `docs/BGM_PROMPTS.md`），存放於 `public/audio/bgm_calm.mp3`。
+- **音效與音景**：全部由 Web Audio API 即時合成（`src/game/audio.ts`）。
 - **API 金鑰與憑證**：本專案為純前端靜態遊戲，不包含任何 API 金鑰、帳號或後端憑證。
