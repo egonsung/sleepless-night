@@ -6,7 +6,7 @@ AI 遊戲設計師 實作題（版本 20261214_001）
 |---|---|
 | Demo（網頁版，直式） | https://egonsung.github.io/sleepless-night/ |
 | 原始碼 | https://github.com/egonsung/sleepless-night |
-| 一局實玩錄影 | 【待填：YouTube 不公開連結】 |
+| 一局實玩錄影 | https://drive.google.com/file/d/1KNv4iIWQwAQtNR8sf3YBbHuti_3VAqgQ/view?usp=sharing |
 
 > 一句話：從晚上 11 點撐到早上 7 點鬧鐘響。單指拖曳移動，助眠習慣自動施放，把蚊子、明天的會議、2014 年的黑歷史這些「念頭」趕出腦袋。一局 90 秒。
 
@@ -16,10 +16,10 @@ AI 遊戲設計師 實作題（版本 20261214_001）
 
 **主要參考：《Vampire Survivors》手機版（poncle）**；**輔助參考：《Survivor.io》與《Archero》（皆為 Habby）**。三款我都玩過。
 
-**公開成績**（【待核對】以下數字來自搜尋結果摘要，送出前逐一打開原文確認）
-- 《Vampire Survivors》手機版於 2022 年 12 月免費上架 iOS / Android，唯一的變現方式是「自願觀看」的獎勵廣告（換金幣或復活）。上架第一週下載破 100 萬，約一個月後突破 300 萬（AppMagic）。[1][2][3]
-- 《Survivor.io》2022 年 7 月上架。上市兩個月下載 3,700 萬、收入 7,500 萬美元；Sensor Tower 估計 2023 年收入約 1.82 億美元，是當年營收最高的 hybrid-casual 遊戲，累計內購收入已超過 5 億美元。它主要靠內購，但獎勵廣告（免費寶箱、復活、雙倍獎勵）也是重要的一環。[4][5][6]
-- 《Archero》2019 年上架，第一個月營收約 850 萬美元；AppMagic 統計至 2025 年初累計淨營收約 2.64 億美元、下載約 9,590 萬次。它是 Habby「短局 roguelike＋升級選技能＋局外養成」這套 hybrid-casual 模板的起點，《Survivor.io》延續同一套做法。[8][9][10]
+**公開成績**（數字皆對照過下方參考資料的原文）
+- 《Vampire Survivors》手機版於 2022 年 12 月 8 日在 The Game Awards 當晚免費上架 iOS / Android。變現只靠「自願觀看」的廣告（換金幣或復活），作者表示不做任何讓玩家花錢的設計。上架一週下載破 100 萬，約六週後（2023 年 1 月中）突破 300 萬（AppMagic）。[1][2][3]
+- 《Survivor.io》2022 年 7 月 21 日上架，8 月 10 日全球正式上架。上架約兩個月下載 3,700 萬、內購收入 7,500 萬美元（AppMagic）。Sensor Tower 統計它 2023 年收入約 1.82 億美元，是當年營收最高的 hybrid-casual 遊戲；到 2024 年 4 月，累計內購收入已超過 5 億美元。上市時 Habby 把一半的買量預算投在 TikTok 廣告，好幾支進了當週 TikTok 表現最好的前十名。收入以內購為主；遊戲內也有獎勵廣告（免費寶箱、復活、雙倍獎勵），但以上報導沒有廣告收入的數字。[4][5][6]
+- 《Archero》2019 年 5 月中上架（iOS 5/14、Android 5/19），約一個月後下載 1,000 萬、營收約 850 萬美元（DataMagic）。AppMagic 估計到 2025 年 1 月，累計淨營收超過 2.63 億美元、下載近 9,600 萬次。Deconstructor of Fun 形容它「寫下了 hybrid-casual 的規則」；我認為「短局 roguelike＋升級選技能＋局外養成」就是這套規則，《Survivor.io》也沿用了它。[7][8][9]
 
 **我玩了多久、玩到哪裡**：【待填：例如「Vampire Survivors 手機版約 X 小時，解鎖 X 角色；Survivor.io 約 X 小時，打到第 X 章；Archero 約 X 小時，打到第 X 章」】
 
@@ -36,8 +36,8 @@ AI 遊戲設計師 實作題（版本 20261214_001）
 
 **原版的核心玩家（觀察與推論）**
 - 《Vampire Survivors》：原本是 Steam 上的中重度玩家，手機版把同一批人帶到通勤、睡前等零碎時間。一局最長 30 分鐘，所以通常一天玩 1～3 局，一次 15～30 分鐘。
-- 《Archero》：輕中度手機玩家，一關幾分鐘、單手就能玩，上手門檻低；Sensor Tower 分析續作《Archero 2》時特別提到新手教學只有約 28 秒。[9]
-- 《Survivor.io》：更偏輕中度的手機玩家，章節約 10～15 分鐘，靠體力與每日任務一天回來好幾次。它在 TikTok 爆紅，代表很多玩家是被「滿螢幕敵人一掃而空」的短影片吸引進來的。[7]
+- 《Archero》：輕中度手機玩家，一關幾分鐘、單手就能玩，上手門檻低；產業報導分析續作《Archero 2》時特別提到新手教學只有約 28 秒。[8]
+- 《Survivor.io》：更偏輕中度的手機玩家，章節約 10～15 分鐘，靠體力與每日任務一天回來好幾次。它靠 TikTok 短影片廣告爆紅，代表很多玩家是被「滿螢幕敵人一掃而空」的畫面吸引進來的。[6]
 - 願意看廣告的原因：廣告出現在「快輸了」或「剛結算」的時刻，換的是玩家當下最想要的東西（復活、雙倍資源），而且是自己選的，不會被強迫。
 
 **我的 Demo 要找的人：刻意不同**
@@ -88,7 +88,7 @@ AI 遊戲設計師 實作題（版本 20261214_001）
 開局只有一把小武器，結束前滿螢幕都是自己的攻擊。升級的節奏很密集（幾秒到幾十秒一次），每次都有新選擇。死掉之後還能拿金幣買永久升級，所以「再一局」的理由一直存在。
 
 **③ 廣告與獎勵綁在玩家最想要的時刻，而且畫面天生適合買量**
-復活與額外金幣都是玩家自己選擇看的，不會破壞體驗，這也是 poncle 把手機版做成「只有自願廣告」的原因。[3] 另一方面，「一個人被成千上萬敵人包圍、然後一掃而空」的畫面幾秒內就能看懂，非常適合短影音廣告；Survivor.io 在 TikTok 爆紅就是例子。[7]
+復活與額外金幣都是玩家自己選擇看的，不會破壞體驗，這也是 poncle 把手機版做成「只有自願廣告」的原因。[3] 另一方面，「一個人被成千上萬敵人包圍、然後一掃而空」的畫面幾秒內就能看懂，非常適合短影音廣告；Survivor.io 在 TikTok 爆紅就是例子。[6]
 
 ---
 
@@ -248,6 +248,7 @@ AI 遊戲設計師 實作題（版本 20261214_001）
 |---|---|
 | Demo | https://egonsung.github.io/boba-rush/ |
 | 原始碼 | https://github.com/egonsung/boba-rush |
+| 一局實玩錄影 | https://drive.google.com/file/d/1kPbM0TCVWtglGE4XY7KFnqUMVtwtrDum/view?usp=sharing |
 | 設計說明（14 頁，回答同樣六個問題） | 【待填：Google 文件連結】 |
 
 **是什麼**：直式手機的手搖飲放置經營遊戲，參考 Idle Miner Tycoon（Kolibri Games，下載破 1.5 億次）。一局是 90 秒的營業日，看準時機點擊「接單、製作、出杯」賺錢、升級，打烊依營收拿星等，進度保留到隔天。我的改動是「看準時機點擊（PERFECT ×2）勝過請店長自動化（×1）」，以及每天第 45 秒的「爆單」點珍珠小遊戲；共 4 個模擬廣告點。
@@ -275,7 +276,6 @@ AI 遊戲設計師 實作題（版本 20261214_001）
 4. Mobilegamer.biz, "Two months in, Survivor.io passes $75m from 37m downloads" — https://mobilegamer.biz/two-months-in-survivor-io-passes-75m-from-37m-downloads/
 5. WN Hub, "Survivor.io IAP revenue has exceeded half a billion dollars" (Sensor Tower) — https://wnhub.io/news/finance/item-43301
 6. Global Games Forum, "How Survivor.io continues to pull in $5 million a month three years later" — https://www.globalgamesforum.com/news/how-survivor.io-continues-to-pull-in-5-million-a-month-three-years-later
-7. Axios, "The hottest game on mobile right now got a boost from TikTok" — https://www.axios.com/2022/08/26/survivorio-habby-tiktok-ios-android
-8. Game World Observer, "Roguelike Archero grosses $8.5m in first month" — https://gameworldobserver.com/2019/06/17/roguelike-archero-grosses-8-5m-first-month
-9. Game World Observer, "Archero 2 revenue: $8 million in 11 days vs. original game"（AppMagic、Sensor Tower）— https://gameworldobserver.com/2025/01/20/archero-2-revenue-8-million-in-11-days-vs-original-game
-10. Deconstructor of Fun, "HABBY's Hybridcasual Empire: The Template That Built a Powerhouse" — https://www.deconstructoroffun.com/blog/2025/7/31/habbys-hybridcasual-empire-the-template-that-built-a-powerhouse
+7. Game World Observer, "Roguelike Archero grosses $8.5m in first month" — https://gameworldobserver.com/2019/06/17/roguelike-archero-grosses-8-5m-first-month
+8. Game World Observer, "Archero 2 revenue: $8 million in 11 days vs. original game"（AppMagic、Sensor Tower）— https://gameworldobserver.com/2025/01/20/archero-2-revenue-8-million-in-11-days-vs-original-game
+9. Deconstructor of Fun, "HABBY's Hybridcasual Empire: The Template That Built a Powerhouse" — https://www.deconstructoroffun.com/blog/2025/7/31/habbys-hybridcasual-empire-the-template-that-built-a-powerhouse
