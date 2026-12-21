@@ -9,12 +9,15 @@ import { marked } from 'marked';
 
 const root = resolve(dirname(new URL(import.meta.url).pathname), '../..');
 const src = resolve(root, 'docs/DESIGN.md');
-const out = resolve(process.argv[2] || resolve(root, 'submission/AI遊戲設計師實作題_說明_草稿.pdf'));
+// --final: leave 【姓名】 as plain text so it can be replaced in a PDF editor; other blanks stay red.
+const final = process.argv.includes('--final');
+const outArg = process.argv.slice(2).find((a) => !a.startsWith('--'));
+const out = resolve(outArg || resolve(root, 'submission/AI遊戲設計師實作題_說明_草稿.pdf'));
 const htmlPath = resolve(root, 'node_modules/.cache/doc/design.html');
 
 const md = readFileSync(src, 'utf8');
 let body = marked.parse(md, { breaks: true });
-body = body.replace(/【[^】]*】/g, (m) => `<mark>${m}</mark>`);
+body = body.replace(/【[^】]*】/g, (m) => (final && m === '【姓名】' ? m : `<mark>${m}</mark>`));
 const blanks = md.match(/【[^】]*】/g) || [];
 
 const html = `<!DOCTYPE html>

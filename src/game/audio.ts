@@ -14,7 +14,7 @@ type BgmKey = keyof typeof BGM_FILES;
 export type MusicScene = 'menu' | 'round' | 'duck' | 'silent';
 const BGM_VOL = { title: 0.32, calm: 0.3, restless: 0.3 };
 /** Volume when calm is the only track: background music, well under the sound effects. */
-const BGM_SINGLE_VOL = 0.14;
+const BGM_SINGLE_VOL = 0.08;
 const BGM_FADE_SEC = 0.7;
 
 interface BgmTrack {

@@ -74,7 +74,7 @@ One track, *Midnight Blue*, generated with Google Flow Music from the prompts in
 
 | Status | File | Plays | Notes |
 |---|---|---|---|
-| ✅ | `public/audio/bgm_calm.mp3` | Everywhere: title, rounds, summary | Trimmed, loudness-normalized, 112 kbps. Plays low (`BGM_SINGLE_VOL` in `src/game/audio.ts`), softer as chaos rises, quieter on level-up, silent during ads |
+| ✅ | `public/audio/bgm_calm.mp3` | Everywhere: title, rounds, summary | Trimmed, loudness-normalized, 112 kbps. Plays very low, 0.08 (`BGM_SINGLE_VOL` in `src/game/audio.ts`), softer as chaos rises, quieter on level-up, silent during ads |
 | optional | `public/audio/bgm_title.mp3` | Title, summary, shop | |
 | optional | `public/audio/bgm_restless.mp3` | In-round, fades in as Calm drops | Same key and tempo as calm. Adding it switches the game to two crossfading layers |
 
