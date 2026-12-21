@@ -7,10 +7,12 @@
     "dev": "vite --host",
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview --host",
-    "sim": "esbuild tools/sim/balanceSim.ts --bundle --platform=node --format=esm --outfile=node_modules/.cache/sim/balanceSim.mjs --log-level=warning && node node_modules/.cache/sim/balanceSim.mjs"
+    "sim": "esbuild tools/sim/balanceSim.ts --bundle --platform=node --format=esm --outfile=node_modules/.cache/sim/balanceSim.mjs --log-level=warning && node node_modules/.cache/sim/balanceSim.mjs",
+    "doc:pdf": "node tools/doc/buildPdf.mjs"
   },
   "devDependencies": {
     "esbuild": "^0.25.12",
+    "marked": "^15.0.12",
     "typescript": "^5.7.2",
     "vite": "^6.2.0"
   }
