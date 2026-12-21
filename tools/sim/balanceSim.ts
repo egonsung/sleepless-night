@@ -210,8 +210,19 @@ const check = (ok: boolean, text: string) => {
   return `${ok ? '✓' : '⚠'} ${text}`;
 };
 
+// --trace <file>: per-second averages of the player bot, for the design doc's flow curve.
+// Recorded from the same nights the summary reports, so the chart and the numbers agree.
+const traceIdx = process.argv.indexOf('--trace');
+const traceFile = traceIdx > 0 ? process.argv[traceIdx + 1] : undefined;
+const traces: TraceSample[][] = [];
+
 for (const policy of ['idle', 'flee', 'player'] as Policy[]) {
-  const runs = Array.from({ length: N }, () => playNight(policy));
+  const runs = Array.from({ length: N }, () => {
+    const tr: TraceSample[] | undefined = traceFile && policy === 'player' ? [] : undefined;
+    const r = playNight(policy, tr);
+    if (tr) traces.push(tr);
+    return r;
+  });
   const winRate = runs.filter((r) => r.won).length / N;
   const wakes = runs.filter((r) => !r.won).map((r) => r.wakeAt);
   const stars = [1, 2, 3].map((s) => runs.filter((r) => r.stars === s).length);
@@ -250,14 +261,7 @@ for (const policy of ['idle', 'flee', 'player'] as Policy[]) {
 
 console.log(warnings === 0 ? 'All targets met.\n' : `${warnings} target(s) missed. Tune src/game/balance.ts and re-run.\n`);
 
-// --trace <file>: per-second averages of the player bot, for the design doc's flow curve
-const traceIdx = process.argv.indexOf('--trace');
-if (traceIdx > 0 && process.argv[traceIdx + 1]) {
-  const traces = Array.from({ length: N }, () => {
-    const tr: TraceSample[] = [];
-    playNight('player', tr);
-    return tr;
-  });
+if (traceFile) {
   const rows = [];
   for (let sec = 1; sec <= ROUND_DURATION_SEC; sec += 1) {
     const at = traces.map((tr) => tr.find((x) => x.sec === sec)).filter((x): x is TraceSample => !!x);
@@ -271,6 +275,6 @@ if (traceIdx > 0 && process.argv[traceIdx + 1]) {
     });
   }
   const { writeFileSync } = await import('node:fs');
-  writeFileSync(process.argv[traceIdx + 1], JSON.stringify({ seed: SIM_SEED, nights: N, events: BALANCE.events.map((e) => e.at), rows }, null, 1));
-  console.log(`trace written to ${process.argv[traceIdx + 1]}`);
+  writeFileSync(traceFile, JSON.stringify({ seed: SIM_SEED, nights: N, events: BALANCE.events.map((e) => e.at), rows }, null, 1));
+  console.log(`trace written to ${traceFile}`);
 }

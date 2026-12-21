@@ -69,7 +69,7 @@ g.text((L, 30), '失眠夜・一局心流曲線（模擬資料）', fill=(30, 30
 g.text((L, 86), f'「一般玩家」機器人 {d["nights"]} 局平均・seed {d["seed"]}・資料來源 npm run sim -- {d["nights"]} --trace', fill=(90, 90, 110), font=f_small)
 # legend
 lx, ly = L, B + 96
-for col, name in [((214, 69, 80), '畫面上的念頭數（左軸）'), ((52, 104, 214), '平均平靜值 Calm（右軸）'), ((120, 120, 140), '仍醒著撐住的比例（右軸）')]:
+for col, name in [((214, 69, 80), '畫面上的念頭數（左軸）'), ((52, 104, 214), '平均平靜值 Calm（右軸）'), ((120, 120, 140), '還沒被吵醒的比例（右軸）')]:
     g.rectangle([lx, ly + 9, lx + 30, ly + 15], fill=col); g.text((lx + 40, ly), name, fill=(50, 50, 70), font=f_small); lx += 470
 img.save(out)
 print('saved', out)
